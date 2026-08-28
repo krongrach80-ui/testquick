@@ -60,7 +60,7 @@ export default function Navbar({ lang, setLang, apiOnline, user, onLogout }) {
             background: '#ffffff'
           }}>
             <img
-              src="/images/usa_flag_logo.jpg"
+              src="./images/usa_flag_logo.jpg"
               alt="USA Flag Emblem Logo"
               style={{
                 width: '100%',

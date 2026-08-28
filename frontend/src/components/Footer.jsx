@@ -37,7 +37,7 @@ export default function Footer({ lang }) {
                 background: '#ffffff'
               }}>
                 <img
-                  src="/images/usa_flag_logo.jpg"
+                  src="./images/usa_flag_logo.jpg"
                   alt="USA Flag Logo"
                   style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                 />

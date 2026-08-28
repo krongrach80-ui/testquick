@@ -157,7 +157,7 @@ export default function Hero({ profile, lang }) {
                 background: '#ffffff'
               }}>
                 <img
-                  src="/images/trump_hero.jpg"
+                  src="./images/trump_hero.jpg"
                   alt="Donald J. Trump - Presidential Portrait"
                   style={{
                     width: '100%',

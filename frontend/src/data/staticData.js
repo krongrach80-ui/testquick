@@ -219,7 +219,7 @@ export const STATIC_DATA = {
       category: "Presidential Residence & Seat of Power",
       category_th: "ทำเนียบประธานาธิบดีและศูนย์กลางอำนาจสหรัฐฯ",
       type: "government",
-      image: "/images/white_house.jpg",
+      image: "./images/white_house.jpg",
       gradient: "from-blue-600 via-red-600 to-amber-500",
       gps: {
         lat: 38.8977,
@@ -259,7 +259,7 @@ export const STATIC_DATA = {
       category: "Skyscraper & Global Headquarters",
       category_th: "ตึกระฟ้าและสำนักงานใหญ่ระดับโลก",
       type: "skyscraper",
-      image: "/images/trump_tower.jpg",
+      image: "./images/trump_tower.jpg",
       gradient: "from-amber-500 via-rose-500 to-purple-600",
       gps: {
         lat: 40.7624,
@@ -298,7 +298,7 @@ export const STATIC_DATA = {
       category: "Private Palace & 'Winter White House'",
       category_th: "คฤหาสน์หรูและ 'ทำเนียบขาวฤดูหนาว'",
       type: "estate",
-      image: "/images/mar_a_lago.jpg",
+      image: "./images/mar_a_lago.jpg",
       gradient: "from-cyan-500 via-blue-600 to-indigo-700",
       gps: {
         lat: 26.6771,
@@ -337,7 +337,7 @@ export const STATIC_DATA = {
       category: "Championship Coastal Links",
       category_th: "สนามกอล์ฟลิงก์ชายฝั่งระดับโลก",
       type: "golf",
-      image: "/images/turnberry_golf.jpg",
+      image: "./images/turnberry_golf.jpg",
       gradient: "from-emerald-400 via-teal-600 to-cyan-700",
       gps: {
         lat: 55.3142,
@@ -376,7 +376,7 @@ export const STATIC_DATA = {
       category: "World Golf Resort & Spa",
       category_th: "รีสอร์ตและสนามกอล์ฟระดับโลก (Blue Monster)",
       type: "golf",
-      image: "/images/mar_a_lago.jpg",
+      image: "./images/mar_a_lago.jpg",
       gradient: "from-blue-500 via-teal-500 to-emerald-600",
       gps: {
         lat: 25.8128,
@@ -415,7 +415,7 @@ export const STATIC_DATA = {
       category: "Golden Glass Tower & Luxury Suites",
       category_th: "ตึกระฟ้ากระจกทองคำ 24K และโรงแรมหรู",
       type: "skyscraper",
-      image: "/images/trump_tower.jpg",
+      image: "./images/trump_tower.jpg",
       gradient: "from-amber-500 via-yellow-400 to-red-500",
       gps: {
         lat: 36.1297,
@@ -454,7 +454,7 @@ export const STATIC_DATA = {
       category: "Equestrian & Presidential Summer Retreat",
       category_th: "สนามกอล์ฟระดับแชมเปียนชิป & 'Summer White House'",
       type: "estate",
-      image: "/images/turnberry_golf.jpg",
+      image: "./images/turnberry_golf.jpg",
       gradient: "from-emerald-600 via-green-500 to-amber-500",
       gps: {
         lat: 40.6558,

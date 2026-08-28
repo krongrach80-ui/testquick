@@ -210,7 +210,7 @@ export default function LoginGate({ onLogin }) {
                   boxShadow: '0 4px 18px rgba(217, 119, 6, 0.4)',
                   position: 'relative',
                 }}>
-                  <img src="/images/usa_flag_logo.jpg" alt="USA"
+                  <img src="./images/usa_flag_logo.jpg" alt="USA"
                     style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                     onError={(e) => {
                       e.currentTarget.style.display = 'none';
