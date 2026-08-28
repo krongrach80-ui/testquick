@@ -1,0 +1,547 @@
+/* Donald Trump Biography & Empire Portal - Official USA Presidential White Theme */
+
+:root {
+  --font-heading: 'Cinzel', serif;
+  --font-body: 'Outfit', 'Noto Sans Thai', 'Plus Jakarta Sans', sans-serif;
+  
+  /* Official USA Patriotic Color Tokens - Light Presidential Palette */
+  --usa-navy-deep: #09112a;
+  --usa-navy-blue: #1e3a8a;
+  --usa-navy-accent: #1d4ed8;
+  --usa-blue-bright: #2563eb;
+  --usa-blue-light: #eff6ff;
+  
+  --usa-red-crimson: #dc2626;
+  --usa-red-bright: #ef4444;
+  --usa-red-dark: #991b1b;
+  --usa-red-light: #fef2f2;
+
+  --usa-white-pure: #ffffff;
+  --usa-marble: #f8fafc;
+  --usa-slate-50: #f8fafc;
+  --usa-slate-100: #f1f5f9;
+  --usa-slate-200: #e2e8f0;
+  --usa-slate-300: #cbd5e1;
+  --usa-slate-600: #475569;
+  --usa-slate-700: #334155;
+  --usa-slate-800: #1e293b;
+  --usa-slate-900: #0f172a;
+
+  --presidential-gold-dark: #78350f;
+  --presidential-gold: #b45309;
+  --presidential-gold-bright: #d97706;
+  --presidential-gold-light: #fefce8;
+  --gold-gradient: linear-gradient(135deg, #78350f 0%, #b45309 35%, #d97706 70%, #f59e0b 100%);
+  --usa-gradient: linear-gradient(135deg, #dc2626 0%, #1e3a8a 100%);
+  --patriotic-banner-gradient: linear-gradient(90deg, #dc2626 0%, #ffffff 25%, #1d4ed8 50%, #ffffff 75%, #dc2626 100%);
+
+  --card-bg: rgba(255, 255, 255, 0.94);
+  --card-border: rgba(226, 232, 240, 0.95);
+  --card-border-gold: rgba(217, 119, 6, 0.4);
+  --card-border-blue: rgba(30, 58, 138, 0.25);
+  
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-full: 9999px;
+  
+  --shadow-patriotic: 0 10px 30px rgba(15, 23, 42, 0.06), 0 2px 8px rgba(29, 78, 216, 0.04);
+  --shadow-hover: 0 20px 45px rgba(15, 23, 42, 0.12), 0 0 25px rgba(217, 119, 6, 0.15);
+  --shadow-gold: 0 8px 24px rgba(180, 83, 9, 0.25);
+  --shadow-red: 0 8px 24px rgba(220, 38, 38, 0.25);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--usa-marble);
+  color: var(--usa-slate-900);
+  line-height: 1.6;
+  overflow-x: hidden;
+  position: relative;
+  min-height: 100vh;
+}
+
+/* USA Patriotic Animated Background Canvas for White Theme */
+.usa-ambient-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  background: 
+    radial-gradient(circle at 15% 15%, rgba(239, 68, 68, 0.035) 0%, transparent 40%),
+    radial-gradient(circle at 85% 20%, rgba(37, 99, 235, 0.045) 0%, transparent 45%),
+    radial-gradient(circle at 50% 70%, rgba(245, 158, 11, 0.03) 0%, transparent 50%),
+    linear-gradient(180deg, #ffffff 0%, #f8fafc 50%, #f1f5f9 100%);
+}
+
+/* Starfield pattern on White theme */
+.starfield-layer {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    radial-gradient(2px 2px at 30px 40px, rgba(30, 58, 138, 0.25), rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 120px 180px, rgba(217, 119, 6, 0.3), rgba(0,0,0,0)),
+    radial-gradient(2.5px 2.5px at 240px 90px, rgba(220, 38, 38, 0.2), rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 350px 320px, rgba(30, 58, 138, 0.25), rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 480px 240px, rgba(220, 38, 38, 0.25), rgba(0,0,0,0)),
+    radial-gradient(2.5px 2.5px at 620px 130px, rgba(217, 119, 6, 0.25), rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 780px 420px, rgba(30, 58, 138, 0.25), rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 920px 270px, rgba(220, 38, 38, 0.2), rgba(0,0,0,0));
+  background-repeat: repeat;
+  background-size: 800px 800px;
+  opacity: 0.55;
+  animation: twinkleStars 14s infinite alternate ease-in-out;
+}
+
+@keyframes twinkleStars {
+  0% { opacity: 0.35; transform: translateY(0); }
+  100% { opacity: 0.65; transform: translateY(-10px); }
+}
+
+.patriotic-blob {
+  position: absolute;
+  filter: blur(150px);
+  opacity: 0.22;
+  border-radius: 50%;
+  animation: floatPatriotic 28s infinite alternate ease-in-out;
+}
+
+.blob-blue {
+  width: 750px;
+  height: 750px;
+  background: radial-gradient(circle, #3b82f6 0%, #1e3a8a 70%);
+  top: -10%;
+  left: -10%;
+  animation-duration: 32s;
+}
+
+.blob-red {
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, #ef4444 0%, #b91c1c 75%);
+  top: 35%;
+  right: -10%;
+  animation-duration: 34s;
+  animation-delay: -6s;
+}
+
+.blob-gold {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, #fbbf24 0%, #d97706 80%);
+  bottom: -10%;
+  left: 25%;
+  animation-duration: 26s;
+  animation-delay: -12s;
+}
+
+@keyframes floatPatriotic {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(70px, 50px) scale(1.08);
+  }
+  100% {
+    transform: translate(-50px, 80px) scale(0.95);
+  }
+}
+
+/* Top American Flag Stripe Ribbon */
+.usa-flag-ribbon {
+  width: 100%;
+  height: 5px;
+  background: linear-gradient(90deg, 
+    #dc2626 0%, #dc2626 20%, 
+    #ffffff 20%, #ffffff 40%, 
+    #1d4ed8 40%, #1d4ed8 60%, 
+    #ffffff 60%, #ffffff 80%, 
+    #dc2626 80%, #dc2626 100%
+  );
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  box-shadow: 0 2px 10px rgba(220, 38, 38, 0.4);
+}
+
+/* Global Content Wrapper */
+.content-wrapper {
+  position: relative;
+  z-index: 1;
+}
+
+/* Glassmorphism Card Style with Presidential White & Gold Trims */
+.glass-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-patriotic);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+}
+
+.glass-card:hover {
+  border-color: var(--card-border-gold);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* Gradient Texts */
+.gold-text {
+  font-family: var(--font-heading);
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+.usa-text {
+  background: linear-gradient(135deg, #dc2626 0%, #1e3a8a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+/* Buttons */
+.btn-gold {
+  background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.95rem;
+  padding: 12px 28px;
+  border-radius: var(--radius-full);
+  border: 1px solid #f59e0b;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 20px rgba(180, 83, 9, 0.35);
+  text-decoration: none;
+}
+
+.btn-gold:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 10px 28px rgba(180, 83, 9, 0.5);
+  background: linear-gradient(135deg, #f59e0b 0%, #b45309 100%);
+}
+
+.btn-patriotic {
+  background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+  border: 1px solid #3b82f6;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 12px 26px;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 20px rgba(30, 58, 138, 0.25);
+  text-decoration: none;
+}
+
+.btn-patriotic:hover {
+  background: linear-gradient(135deg, #2563eb 0%, #1e3a8a 100%);
+  border-color: #f59e0b;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(30, 58, 138, 0.4);
+}
+
+/* Badges - Presidential Insignia Style for White Theme */
+.badge-usa {
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.08) 0%, rgba(30, 58, 138, 0.1) 100%);
+  border: 1px solid rgba(180, 83, 9, 0.35);
+  color: #78350f;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 6px 16px;
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 2px 8px rgba(180, 83, 9, 0.1);
+}
+
+.badge-gold {
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(217, 119, 6, 0.4);
+  color: #92400e;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.badge-blue {
+  background: rgba(37, 99, 235, 0.1);
+  border: 1px solid rgba(37, 99, 235, 0.35);
+  color: #1e3a8a;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.badge-red {
+  background: rgba(220, 38, 38, 0.1);
+  border: 1px solid rgba(220, 38, 38, 0.35);
+  color: #991b1b;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.badge-aurora {
+  background: rgba(30, 58, 138, 0.08);
+  border: 1px solid rgba(30, 58, 138, 0.25);
+  color: #1e3a8a;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Section Title Group */
+.section-header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+
+.section-header h2 {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-family: var(--font-heading);
+  letter-spacing: -0.02em;
+  margin-top: 0.75rem;
+  margin-bottom: 1rem;
+  color: var(--usa-slate-900);
+}
+
+.section-header p {
+  color: var(--usa-slate-600);
+  font-size: 1.1rem;
+  max-width: 680px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+/* Container */
+.container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* Red Button Effect in Oval Office */
+.diet-coke-btn {
+  background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+  border: 3px solid #fee2e2;
+  box-shadow: 0 10px 30px rgba(220, 38, 38, 0.4), inset 0 2px 6px rgba(255, 255, 255, 0.4);
+  color: white;
+  font-weight: 900;
+  padding: 16px 34px;
+  border-radius: 9999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.1rem;
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation: pulseRedButton 2.5s infinite;
+}
+
+.diet-coke-btn:hover {
+  transform: scale(1.06);
+  box-shadow: 0 15px 45px rgba(220, 38, 38, 0.6);
+}
+
+.diet-coke-btn:active {
+  transform: scale(0.96);
+}
+
+@keyframes pulseRedButton {
+  0%, 100% {
+    box-shadow: 0 8px 25px rgba(220, 38, 38, 0.35);
+  }
+  50% {
+    box-shadow: 0 14px 40px rgba(220, 38, 38, 0.65);
+  }
+}
+
+/* Custom Scrollbar for White Theme */
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--usa-navy-blue);
+}
+
+/* ════════════════════════════════════════════════════════════════
+   GPS MAP RADAR & FUTURISTIC FLUID ANIMATIONS
+   ════════════════════════════════════════════════════════════════ */
+
+/* Radar Sweep Conical Beam */
+.radar-sweep-overlay {
+  background: conic-gradient(
+    from 0deg at 50% 50%,
+    rgba(16, 185, 129, 0) 0deg,
+    rgba(16, 185, 129, 0.03) 280deg,
+    rgba(16, 185, 129, 0.18) 350deg,
+    rgba(16, 185, 129, 0.4) 360deg
+  );
+  border-radius: 50%;
+  animation: radarSweep 6s linear infinite;
+  transform-origin: center center;
+}
+
+@keyframes radarSweep {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* GPS Pin Sonar Beacon Wave */
+.gps-sonar-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 2px solid #d97706;
+  transform: translate(-50%, -50%);
+  animation: radarSonarPing 2s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+  pointer-events: none;
+}
+
+@keyframes radarSonarPing {
+  0% {
+    width: 20px;
+    height: 20px;
+    opacity: 1;
+  }
+  100% {
+    width: 70px;
+    height: 70px;
+    opacity: 0;
+  }
+}
+
+/* Animated Flight Vector Trajectory Line */
+.flight-laser-line {
+  stroke-dasharray: 6, 4;
+  animation: flightLaserFlow 1.2s linear infinite;
+}
+
+@keyframes flightLaserFlow {
+  from {
+    stroke-dashoffset: 20;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Slow Spin Rotation */
+.spin-slow {
+  animation: spinSlow 12s linear infinite;
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Smooth Interactive Card Hover Elevate */
+.glass-card {
+  transform: translate3d(0, 0, 0);
+  will-change: transform, box-shadow;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+}
+
+.glass-card:hover {
+  transform: translate3d(0, -6px, 0);
+}
+
+/* GPS Pin Marker Hover Scale */
+.gps-pin-marker {
+  transform: scale(1);
+  will-change: transform;
+}
+
+.gps-pin-marker:hover {
+  transform: scale(1.18);
+}
+
+.gps-pin-marker.selected {
+  animation: pinBounce 2s ease-in-out infinite;
+}
+
+@keyframes pinBounce {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.05);
+  }
+}
+
+@media (max-width: 768px) {
+  .hidden-mobile {
+    display: none !important;
+  }
+}

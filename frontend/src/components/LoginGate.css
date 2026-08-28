@@ -1,0 +1,95 @@
+/* Login Gate - USA Presidential White Theme Animations */
+
+@keyframes loginFadeIn {
+  from { opacity: 0; transform: translateY(20px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0)   scale(1); }
+}
+
+@keyframes loginShake {
+  0%, 100% { transform: translateX(0); }
+  10%, 50%, 90% { transform: translateX(-8px); }
+  30%, 70%  { transform: translateX(8px); }
+}
+
+@keyframes loginStarFloat {
+  0%   { opacity: 0.25; transform: translateY(0px)   rotate(0deg); }
+  50%  { opacity: 0.55; transform: translateY(-18px) rotate(8deg); }
+  100% { opacity: 0.25; transform: translateY(0px)   rotate(0deg); }
+}
+
+@keyframes loginRibbonSlide {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+@keyframes loginCardGlow {
+  0%, 100% { box-shadow: 0 25px 60px rgba(15, 23, 42, 0.10), 0 0 40px rgba(217, 119, 6, 0.08); }
+  50%       { box-shadow: 0 30px 70px rgba(15, 23, 42, 0.14), 0 0 55px rgba(217, 119, 6, 0.18); }
+}
+
+@keyframes loginPulseRing {
+  0%   { transform: scale(1);   opacity: 0.6; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+@keyframes loginSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes loginSuccessCheck {
+  0%   { transform: scale(0) rotate(-30deg); opacity: 0; }
+  70%  { transform: scale(1.15) rotate(5deg); opacity: 1; }
+  100% { transform: scale(1)   rotate(0deg); opacity: 1; }
+}
+
+/* Floating USA Star Decorations */
+.login-star {
+  position: absolute;
+  font-size: 1.2rem;
+  user-select: none;
+  pointer-events: none;
+  animation: loginStarFloat var(--dur, 6s) infinite ease-in-out;
+  animation-delay: var(--delay, 0s);
+  opacity: 0.3;
+}
+
+/* Input field focus glow */
+.login-input:focus {
+  border-color: #d97706 !important;
+  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.18), inset 0 2px 4px rgba(0, 0, 0, 0.04) !important;
+  outline: none;
+}
+
+/* Button hover lift */
+.login-btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(180, 83, 9, 0.5) !important;
+}
+.login-btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* Error state */
+.login-card.shake {
+  animation: loginShake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+/* Success check */
+.login-success-icon {
+  animation: loginSuccessCheck 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Spinner */
+.login-spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 2.5px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: loginSpin 0.7s linear infinite;
+}
+
+/* Scrollbar on login overlay */
+.login-overlay::-webkit-scrollbar { display: none; }
